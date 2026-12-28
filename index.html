@@ -101,7 +101,7 @@ function mediaDelete(id){return new Promise(resolve=>{let tx=db.transaction('med
 async function hydrate(root){for(let el of root.querySelectorAll('[data-media-id]')){let item=await mediaGet(el.dataset.mediaId);if(item){let url=URL.createObjectURL(item.blob);el.src=url;el.dataset.objectUrl=url}}}
 function cleanupUrls(root){root.querySelectorAll('[data-object-url]').forEach(x=>URL.revokeObjectURL(x.dataset.objectUrl))}
 function showView(v){$('.view').forEach(x=>x.classList.toggle('active',x.id===v));$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='home')renderHome();if(v==='secrets')renderSecretRoom()}
-$$('.nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));$$('[data-goto]').forEach(b=>b.onclick=()=>showView(b.dataset.goto));
+$('.nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));$$('[data-goto]').forEach(b=>b.onclick=()=>showView(b.dataset.goto));
 function applyTheme(){document.body.classList.toggle('luxe',dbdata.theme==='luxe');$('#themeBtn').textContent=dbdata.theme==='luxe'?'✧ Пастельная атмосфера':'✧ Атмосфера XIX века'}
 $('#themeBtn').onclick=()=>{dbdata.theme=dbdata.theme==='luxe'?'pastel':'luxe';persist();applyTheme()};
 function modal(s){$('#modalContent').innerHTML=s;$('#modalBack').classList.add('show')}function closeModal(){$('#modalBack').classList.remove('show')}
