@@ -112,7 +112,7 @@ function renderMood(){
  root.querySelectorAll('.mood-item').forEach(el=>{
   el.addEventListener('pointerdown',e=>{if(e.target.closest('textarea,button,a'))return;if(e.offsetX>el.clientWidth-20&&e.offsetY>el.clientHeight-20)return;let item=dbdata.moodItems.find(x=>x.id===el.dataset.mood);if(!item)return;let r=$('#moodboard').getBoundingClientRect();moodDrag={id:item.id,dx:(e.clientX-r.left)/moodZoom-item.x,dy:(e.clientY-r.top)/moodZoom-item.y};el.setPointerCapture(e.pointerId)});
   el.addEventListener('pointermove',e=>{if(!moodDrag||moodDrag.id!==el.dataset.mood)return;let r=$('#moodboard').getBoundingClientRect(),it=dbdata.moodItems.find(x=>x.id===moodDrag.id);if(!it)return;it.x=Math.max(0,(e.clientX-r.left)/moodZoom-moodDrag.dx);it.y=Math.max(0,(e.clientY-r.top)/moodZoom-moodDrag.dy);el.style.left=it.x+'px';el.style.top=it.y+'px';drawMoodLinks()});
-  el.addEventListener('pointerup',()=>{if(moodDrag){moodDrag=null;persist()}});
+  el.addEventListener('pointerup',()=>{let item=dbdata.moodItems.find(x=>x.id===el.dataset.mood);if(item){item.width=el.offsetWidth;item.height=el.offsetHeight}moodDrag=null;persist()});
   el.addEventListener('pointercancel',()=>{moodDrag=null});
   el.addEventListener('click',e=>{if(!moodConnect)return;if(e.target.closest('button,textarea,a'))return;if(!moodFirst){moodFirst=el.dataset.mood;$('#connectMood').textContent='Теперь выбери вторую карточку'}else if(moodFirst!==el.dataset.mood){dbdata.moodLinks.push({a:moodFirst,b:el.dataset.mood});moodFirst=null;moodConnect=false;$('#connectMood').textContent='⌁ Соединить элементы';moodSave()}});
  });
