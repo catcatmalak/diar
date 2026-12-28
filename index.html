@@ -31,11 +31,29 @@ body.luxe .mood-item{background:#e8ddc8;color:#44372d;border-color:#b99d70}
 
 .bingo-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.bingo-actions .btn,.bingo-edit{padding:6px 9px;font-size:10px}.bingo-cell{position:relative;gap:4px;min-height:100px}.bingo-cell img{width:100%;height:55px;object-fit:cover;border-radius:6px}.bingo-cell span{display:block}.bingo-emoji{font-size:19px}.bingo-check{position:absolute;right:5px;top:3px;font-size:16px;color:var(--accent)}.bingo-edit{width:100%;box-shadow:none}.bingo-card .progress{height:5px;min-width:110px}.moodboard{min-height:650px;touch-action:pan-y}.mood-lines{pointer-events:none;z-index:0;transform-origin:top left}#moodItems{position:absolute;inset:0;min-width:100%;min-height:100%;transform-origin:top left}.mood-item{touch-action:none;display:flex;flex-direction:column;gap:5px;resize:both;overflow:auto;transform:rotate(var(--tilt,0deg));transform-origin:center center}.mood-item .mood-tools{flex:0 0 auto;opacity:1;gap:5px}.mood-item .mood-actions{display:flex;gap:2px;flex-wrap:wrap}.mood-item .mood-actions button{padding:3px 5px;border-radius:5px;background:#fff9;color:#574957}.mood-item textarea{flex:1;min-height:55px;resize:none;touch-action:pan-y}.mood-item button,.mood-item a{touch-action:manipulation}.mood-item .mood-photo{width:100%;max-height:110px;object-fit:cover;border-radius:5px}.mood-item .mood-link{display:block;padding:8px;overflow-wrap:anywhere}.mood-sticker{font-size:52px;text-align:center;display:grid;place-items:center;flex:1}.mood-item:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:600px){.moodboard{min-height:72vh;overflow:auto}.mood-item{max-width:calc(100vw - 48px);min-height:135px}.bingo-actions{justify-content:flex-start}.bingo-card{padding:10px}.bingo-cell{min-height:70px;font-size:10px;padding:4px}.bingo-cell img{height:38px}.bingo-edit{font-size:9px;padding:4px}.toolbar{gap:6px}.toolbar .btn{font-size:10px;padding:7px 9px}}
+
+.secret-intro{background:linear-gradient(125deg,var(--soft),var(--paper));border:1px solid var(--line);border-radius:18px;padding:20px;position:relative;overflow:hidden}
+.secret-intro:after{content:"✦";position:absolute;right:20px;top:-25px;font-size:115px;color:var(--accent2);opacity:.55}
+.secret-intro>*{position:relative;z-index:1}.secret-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;margin-top:14px}
+.secret-card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:17px;min-width:0}
+.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.memory-card{aspect-ratio:1;border:1px solid var(--line);border-radius:13px;background:var(--soft);font-size:clamp(22px,4vw,34px);display:grid;place-items:center;transition:transform .18s,background .18s;box-shadow:var(--shadow)}
+.memory-card:not(:disabled):hover{transform:translateY(-2px);border-color:var(--accent)}
+.memory-card.revealed,.memory-card.matched{background:var(--accent2);border-color:var(--accent)}.memory-card.matched{opacity:.68}
+.achievement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.achievement{display:flex;gap:10px;align-items:center;padding:11px;border:1px solid var(--line);border-radius:13px;background:var(--soft);min-width:0}
+.achievement.locked{opacity:.48;filter:grayscale(.7)}.achievement-icon{font-size:25px;flex:0 0 30px;text-align:center}
+.achievement strong{display:block;font-size:12px;font-weight:600}.achievement small{display:block;color:var(--muted);font:10px/1.4 Arial;margin-top:3px}
+.secret-prompt{min-height:110px;padding:17px;border-radius:14px;background:var(--soft);display:grid;place-items:center;text-align:center;font-size:17px;font-style:italic;margin:12px 0}
+.secret-stats{display:flex;gap:8px;flex-wrap:wrap}.secret-stat{padding:7px 10px;border-radius:999px;background:var(--soft);font:11px Arial;color:var(--muted)}
+.seal{cursor:pointer;user-select:none;transition:transform .2s}.seal:active{transform:rotate(25deg) scale(.9)}
+@media(max-width:850px){.secret-grid{grid-template-columns:1fr}}@media(max-width:500px){.achievement-grid{grid-template-columns:1fr}.memory-grid{gap:6px}.memory-card{border-radius:10px}}
+
 </style></head>
 <body><div class="app">
 <header><div class="brand"><div class="seal">✧</div><div><h1>Моя маленькая вселенная</h1><div class="subtitle">journal · dreams · memories</div></div></div><div class="top-actions"><button class="btn" id="themeBtn">✧ Сменить атмосферу</button><button class="btn" id="exportBtn">↓ Резервная копия</button><button class="btn" id="importBtn">↑ Восстановить</button><input id="importFile" type="file" accept="application/json" hidden></div></header>
 <div class="layout"><aside><div class="nav-label">Моё пространство</div><nav class="nav">
-<button class="active" data-view="home"><span class="ico">⌂</span>Главная</button><button data-view="diary"><span class="ico">✎</span>Дневник</button><button data-view="contents"><span class="ico">☷</span>Содержание</button><button data-view="vision"><span class="ico">✧</span>Карта желаний</button><button data-view="bingo"><span class="ico">▦</span>Бинго</button><button data-view="trips"><span class="ico">⌑</span>Путешествия</button><button data-view="wishlist"><span class="ico">♡</span>Wishlist</button><button data-view="watch"><span class="ico">✧</span>Книги и кино</button><button data-view="ideas"><span class="ico">☷</span>Коллекция идей</button><button data-view="review"><span class="ico">❀</span>Итоги месяца</button>
+<button class="active" data-view="home"><span class="ico">⌂</span>Главная</button><button data-view="diary"><span class="ico">✎</span>Дневник</button><button data-view="contents"><span class="ico">☷</span>Содержание</button><button data-view="vision"><span class="ico">✧</span>Карта желаний</button><button data-view="bingo"><span class="ico">▦</span>Бинго</button><button data-view="trips"><span class="ico">⌑</span>Путешествия</button><button data-view="wishlist"><span class="ico">♡</span>Wishlist</button><button data-view="watch"><span class="ico">✧</span>Книги и кино</button><button data-view="ideas"><span class="ico">☷</span>Коллекция идей</button><button data-view="review"><span class="ico">❀</span>Итоги месяца</button><button data-view="secrets"><span class="ico">✦</span>Комната секретов</button>
 </nav><div class="side-note">«Сохраняй не только события, но и то, какой ты была в эти мгновения».</div></aside>
 <main>
 <section class="view active" id="home"><div class="hero"><div class="hero-date" id="todayLong"></div><h2>Добро пожаловать домой.</h2><p>Это место для твоих дней, планов, впечатлений, красивых мелочей и всего, что хочется сохранить.</p><div style="margin-top:16px"><button class="btn primary" id="heroNew">＋ Записать сегодняшний день</button></div></div>
@@ -56,7 +74,17 @@ body.luxe .mood-item{background:#e8ddc8;color:#44372d;border-color:#b99d70}
 <section class="view" id="watch"><div class="panel"><div class="view-head"><div><h2>Книги и кино</h2><p class="desc">Список прочитанного и просмотренного, оценки и впечатления.</p></div><button class="btn primary" id="addWatch">＋ Добавить</button></div><div class="entry-list" id="watchList"></div></div></section>
 <section class="view" id="ideas"><div class="panel"><div class="view-head"><div><h2>Коллекция идей</h2><p class="desc">Списки, планы, цитаты, места и мысли, которые не хочется терять.</p></div><button class="btn primary" id="addIdea">＋ Новая заметка</button></div><div class="entry-list" id="ideaList"></div></div></section>
 <section class="view" id="review"><div class="panel"><div class="view-head"><div><h2>Итоги месяца</h2><p class="desc">Небольшой личный обзор месяца — без оценок и обязательств.</p></div><button class="btn primary" id="addReview">＋ Создать итоги</button></div><div class="entry-list" id="reviewList"></div></div></section>
-</main></div><footer>Твоё личное пространство · данные хранятся в этом браузере · регулярно сохраняй резервную копию</footer></div>
+<section class="view" id="secrets"><div class="panel">
+<div class="secret-intro"><div class="hero-date">маленькие тайны Diar</div><h2>Комната секретов ✦</h2><p class="desc">Здесь спрятаны маленькие игры, находки и достижения. Некоторые вещи откроются сами — другие придётся обнаружить.</p></div>
+<div class="secret-grid">
+<div class="secret-card"><div class="view-head"><div><h3>Мемори: найди пары</h3><p class="desc">Переверни карточки и собери все созвездия.</p></div><span class="pill" id="memoryLevel">Раунд 1</span></div>
+<div class="secret-stats"><span class="secret-stat" id="memoryMoves">Ходы: 0</span><span class="secret-stat" id="memoryPairs">Пары: 0 / 8</span><span class="secret-stat" id="memoryBest">Рекорд: —</span></div><div class="memory-grid" id="memoryGrid"></div>
+<div class="split"><button class="btn primary" id="memoryRestart">↻ Новая игра</button><span class="small" id="memoryMessage">Найди восемь пар. Не торопись.</span></div></div>
+<div class="secret-card"><h3>Письмо из бутылки</h3><p class="desc">Случайный вопрос — иногда хороший повод записать что-нибудь неожиданное.</p>
+<div class="secret-prompt" id="secretPrompt">Нажми кнопку — и достань послание.</div><button class="btn" id="drawPrompt">✧ Достать послание</button> <button class="btn" id="promptToDiary">Сохранить вопрос в дневник ↗</button>
+<div style="height:16px"></div><h3>Твои маленькие рекорды</h3><div class="secret-stats" id="secretStats"></div></div></div></div>
+<div class="panel"><div class="view-head"><div><h3>Коллекция достижений</h3><p class="desc">Не соревнование. Просто следы того, что ты уже успела.</p></div><span class="pill" id="achievementCount">0 / 7</span></div>
+<div class="achievement-grid" id="achievementGrid"></div><p class="small" style="margin-top:13px">Некоторые достижения скрыты. Продолжай исследовать своё пространство.</p></div></section></main></div><footer>Твоё личное пространство · данные хранятся в этом браузере · регулярно сохраняй резервную копию</footer></div>
 <div class="modal-back" id="modalBack"><div class="modal" id="modalContent"></div></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],KEY='little-universe-v2';
@@ -72,7 +100,7 @@ function mediaGet(id){return new Promise((resolve,reject)=>{let r=db.transaction
 function mediaDelete(id){return new Promise(resolve=>{let tx=db.transaction('media','readwrite');tx.objectStore('media').delete(id);tx.oncomplete=resolve;tx.onerror=resolve})}
 async function hydrate(root){for(let el of root.querySelectorAll('[data-media-id]')){let item=await mediaGet(el.dataset.mediaId);if(item){let url=URL.createObjectURL(item.blob);el.src=url;el.dataset.objectUrl=url}}}
 function cleanupUrls(root){root.querySelectorAll('[data-object-url]').forEach(x=>URL.revokeObjectURL(x.dataset.objectUrl))}
-function showView(v){$$('.view').forEach(x=>x.classList.toggle('active',x.id===v));$$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='home')renderHome()}
+function showView(v){$('.view').forEach(x=>x.classList.toggle('active',x.id===v));$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='home')renderHome();if(v==='secrets')renderSecretRoom()}
 $$('.nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));$$('[data-goto]').forEach(b=>b.onclick=()=>showView(b.dataset.goto));
 function applyTheme(){document.body.classList.toggle('luxe',dbdata.theme==='luxe');$('#themeBtn').textContent=dbdata.theme==='luxe'?'✧ Пастельная атмосфера':'✧ Атмосфера XIX века'}
 $('#themeBtn').onclick=()=>{dbdata.theme=dbdata.theme==='luxe'?'pastel':'luxe';persist();applyTheme()};
@@ -206,6 +234,35 @@ $('#importFile').onchange=async e=>{
  }catch(err){alert('Не удалось восстановить копию: '+err.message)}
  e.target.value='';
 };
+
+const SECRET_KEY='diar-secret-room-v1';
+const SECRET_PROMPTS=['Какой момент из последнего месяца ты хотела бы прожить ещё раз?','Какую маленькую вещь ты давно откладываешь, хотя она могла бы порадовать?','Если бы сегодняшний день был сценой из фильма, как бы он назывался?','Какое место неожиданно стало для тебя особенным?','Что ты сейчас любишь больше, чем год назад?','Какую версию себя из прошлого ты хотела бы обнять?','Какую историю ты пока никому не рассказала?','Что однажды обязательно должно попасть в этот дневник?','Какой звук, запах или вкус мгновенно переносит тебя в воспоминание?','Какой маленький знак судьбы ты недавно заметила?'];
+const SECRET_ACHIEVEMENTS=[
+{id:'first-page',icon:'📖',name:'Первая глава',desc:'Сохрани первую запись.',test:()=>dbdata.entries.length>=1},
+{id:'chronicler',icon:'🖋️',name:'Летописец',desc:'Собери семь записей.',test:()=>dbdata.entries.length>=7},
+{id:'dreamer',icon:'🌙',name:'Коллекционер мечт',desc:'Добавь пять образов на карту желаний.',test:()=>dbdata.wishes.length>=5},
+{id:'bingo',icon:'🎯',name:'Попадание в цель',desc:'Полностью закрой любую доску бинго.',test:()=>dbdata.bingos.some(b=>(b.cells||[]).length>0&&(b.done||[]).length>=(b.cells||[]).length)},
+{id:'traveler',icon:'🧳',name:'Здесь начинается маршрут',desc:'Сохрани первое путешествие.',test:()=>dbdata.trips.length>=1},
+{id:'memory',icon:'🪄',name:'Повелительница памяти',desc:'Выиграй первую игру на пары.',test:()=>secretState.memoryWins>=1},
+{id:'secret',icon:'🔐',name:'Любопытство вознаграждается',desc:'Найди маленький секрет на главной.',test:()=>secretState.hiddenFound}
+];
+let secretState={memoryWins:0,bestMoves:null,hiddenFound:false,unlocked:[]};
+try{secretState={...secretState,...JSON.parse(localStorage.getItem(SECRET_KEY)||'{}')}}catch(e){}
+function saveSecret(){localStorage.setItem(SECRET_KEY,JSON.stringify(secretState))}
+let memorySymbols=['🌙','🦢','🗝️','🍓','🕯️','🪞','🪻','⭐'],memoryDeck=[],memoryOpen=[],memoryMatched=[],memoryMoves=0,memoryBusy=false,secretCurrentPrompt='';
+function startMemory(){memoryDeck=[...memorySymbols,...memorySymbols].map((symbol,index)=>({symbol,key:index+'-'+Math.random()}));for(let i=memoryDeck.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[memoryDeck[i],memoryDeck[j]]=[memoryDeck[j],memoryDeck[i]]}memoryOpen=[];memoryMatched=[];memoryMoves=0;memoryBusy=false;renderMemory()}
+function renderMemory(){const root=$('#memoryGrid');if(!root)return;root.innerHTML=memoryDeck.map((card,i)=>'<button class="memory-card '+(memoryOpen.includes(i)?'revealed ':'')+(memoryMatched.includes(i)?'matched':'')+'" data-memory-card="'+i+'" aria-label="Карточка '+(i+1)+'" '+(memoryMatched.includes(i)?'disabled':'')+'>'+(memoryOpen.includes(i)||memoryMatched.includes(i)?card.symbol:'✧')+'</button>').join('');$('#memoryMoves').textContent='Ходы: '+memoryMoves;$('#memoryPairs').textContent='Пары: '+memoryMatched.length/2+' / 8';$('#memoryBest').textContent='Рекорд: '+(secretState.bestMoves||'—');$('#memoryMessage').textContent=memoryMatched.length===16?'Все созвездия найдены. Красиво сыграно!':'Найди восемь пар. Не торопись.'}
+function memoryFlip(i){if(memoryBusy||memoryOpen.includes(i)||memoryMatched.includes(i))return;memoryOpen.push(i);if(memoryOpen.length===2){memoryMoves++;if(memoryDeck[memoryOpen[0]].symbol===memoryDeck[memoryOpen[1]].symbol){memoryMatched.push(...memoryOpen);memoryOpen=[];if(memoryMatched.length===16){secretState.memoryWins++;secretState.bestMoves=secretState.bestMoves?Math.min(secretState.bestMoves,memoryMoves):memoryMoves;saveSecret();renderAchievements();$('#memoryMessage').textContent='Победа! Все пары найдены за '+memoryMoves+' ходов.'}renderMemory()}else{memoryBusy=true;renderMemory();setTimeout(()=>{memoryOpen=[];memoryBusy=false;renderMemory()},750)}}else renderMemory()}
+function renderAchievements(){const unlocked=SECRET_ACHIEVEMENTS.filter(a=>a.test());unlocked.forEach(a=>{if(!secretState.unlocked.includes(a.id))secretState.unlocked.push(a.id)});saveSecret();$('#achievementCount').textContent=unlocked.length+' / '+SECRET_ACHIEVEMENTS.length;$('#achievementGrid').innerHTML=SECRET_ACHIEVEMENTS.map(a=>{let yes=a.test();return '<div class="achievement '+(yes?'':'locked')+'"><div class="achievement-icon">'+(yes?a.icon:'？')+'</div><div><strong>'+(yes?a.name:'Секретное достижение')+'</strong><small>'+(yes?a.desc:'Пока не открыто. Исследуй дневник.')+'</small></div></div>'}).join('');$('#secretStats').innerHTML='<span class="secret-stat">Записей: '+dbdata.entries.length+'</span><span class="secret-stat">Мечтаний: '+dbdata.wishes.length+'</span><span class="secret-stat">Побед: '+secretState.memoryWins+'</span>'}
+function renderSecretRoom(){renderAchievements();if(!memoryDeck.length)startMemory();else renderMemory()}
+$('#memoryRestart').onclick=startMemory;
+$('#memoryGrid').addEventListener('click',e=>{let b=e.target.closest('[data-memory-card]');if(b)memoryFlip(Number(b.dataset.memoryCard))});
+$('#drawPrompt').onclick=()=>{secretCurrentPrompt=SECRET_PROMPTS[Math.floor(Math.random()*SECRET_PROMPTS.length)];$('#secretPrompt').textContent='«'+secretCurrentPrompt+'»'};
+$('#promptToDiary').onclick=()=>{if(!secretCurrentPrompt)$('#drawPrompt').click();blankEditor();$('#entryTitle').value='Послание из бутылки';$('#editor').textContent=secretCurrentPrompt;showView('diary')};
+$('#themeBtn').addEventListener('click',()=>{if($('#secrets').classList.contains('active'))renderSecretRoom()});
+let sealClicks=0,sealTimer=null;
+$('.seal').addEventListener('click',()=>{sealClicks++;clearTimeout(sealTimer);sealTimer=setTimeout(()=>{sealClicks=0},1800);if(sealClicks>=7&&!secretState.hiddenFound){secretState.hiddenFound=true;saveSecret();sealClicks=0;alert('Ты нашла тайник. Некоторые вещи открываются только тем, кто внимательно смотрит. ✦');renderAchievements()}});
+
 function renderAll(){renderEntries();renderCalendar();renderWishes();renderBingos();renderTrips();renderWants();renderWatch();renderIdeas();renderReviews();renderMood();renderHome()}
 (async()=>{load();try{await openDB()}catch(e){alert('Браузер не поддерживает локальное хранилище медиа. Попробуй открыть файл в актуальном Chrome или Edge.')}applyTheme();$('#entryDate').value=today();renderAll()})();
 </script></body></html>
