@@ -34,6 +34,84 @@ body.luxe .mood-item{background:#e8ddc8;color:#44372d;border-color:#b99d70}
 
 .memory-grid{gap:6px}.memory-card{border-radius:10px}}
 
+
+/* Mobile-first refinements */
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+body{overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+@media(max-width:700px){
+ .app{width:100%;max-width:100%;padding:10px 10px 22px}
+ header{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin:2px 0 12px}
+ .brand{gap:10px;min-width:0}
+ .seal{width:40px;height:40px;flex:0 0 40px;font-size:22px}
+ h1{font-size:23px;line-height:1.15}
+ .subtitle{font-size:9px;letter-spacing:.14em}
+ .top-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .top-actions .btn{width:100%;min-height:40px;padding:8px 7px;font-size:11px;white-space:normal}
+ .layout{display:flex;flex-direction:column;gap:12px;width:100%;min-width:0}
+ aside{position:sticky;top:0;z-index:8;width:100%;min-width:0;padding:5px;border-radius:14px;box-shadow:0 5px 18px #76556a18}
+ .nav{display:flex;flex-direction:row;gap:5px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px}
+ .nav::-webkit-scrollbar{display:none}
+ .nav button{flex:0 0 auto;min-height:40px;padding:8px 11px;font-size:12px;white-space:nowrap;gap:6px;border-radius:10px}
+ .nav .ico{width:auto;font-size:14px}
+ .nav button.active{box-shadow:inset 0 -2px var(--accent)}
+ main{width:100%;min-width:0}
+ .panel{padding:14px;border-radius:16px;margin-bottom:12px}
+ h2{font-size:23px;line-height:1.2}
+ h3{font-size:17px}
+ .desc{font-size:12px}
+ .hero{padding:18px 16px;border-radius:16px}
+ .hero:after{right:7px;top:-25px;font-size:110px}
+ .hero h2{font-size:29px;max-width:85%}
+ .dash-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+ .dash-card,.dash-card.wide,.dash-card.full{grid-column:1/-1;padding:13px;border-radius:14px;min-width:0}
+ .dash-card:not(.wide):not(.full){grid-column:span 1}
+ .stat{font-size:25px}
+ .calendar{gap:3px}
+ .cal-head,.cal-day{font-size:10px;padding:6px 1px}
+ .cal-day{min-height:35px;border-radius:7px}
+ .view-head{gap:8px}
+ .view-head>.split{max-width:100%}
+ .entry-card{padding:10px;gap:8px}
+ .entry-title{font-size:15px}
+ .entry-preview{max-width:48vw}
+ .editor-head{grid-template-columns:minmax(0,1fr);gap:7px}
+ .editor-head input{min-height:43px}
+ .toolbar{display:flex;gap:5px;padding:7px;overflow-x:auto;flex-wrap:nowrap;max-width:100%;scrollbar-width:thin}
+ .toolbar button,.toolbar select,.toolbar input{flex:0 0 auto;min-height:35px}
+ .editor{min-height:260px;padding:13px;font-size:16px;overflow-wrap:anywhere}
+ input,textarea,select{font-size:16px}
+ .split{gap:7px}
+ .split>*{min-width:0}
+ .btn{min-height:38px;padding:8px 11px;font-size:11px}
+ .board{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .wish img{height:125px}
+ .bingo-wrap{grid-template-columns:minmax(0,1fr);gap:10px}
+ .bingo-card{padding:10px;min-width:0}
+ .bingo-grid{gap:4px}
+ .bingo-cell{min-height:66px;padding:4px;font-size:10px;overflow-wrap:anywhere}
+ .bingo-cell img{height:34px}
+ .bingo-actions{gap:5px}
+ .bingo-actions .btn{min-height:34px}
+ .moodboard{min-height:68vh;min-height:68svh;border-radius:13px}
+ .mood-item{max-width:calc(100vw - 56px);min-width:135px}
+ .media-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .media-tile img,.media-tile video{height:110px}
+ .modal-back{padding:8px;align-items:flex-end}
+ .modal{max-height:88svh;border-radius:18px 18px 12px 12px;padding:16px}
+ footer{font-size:10px;padding:13px 5px}
+}
+@media(max-width:380px){
+ .app{padding-left:7px;padding-right:7px}
+ h1{font-size:21px}
+ .top-actions{gap:5px}
+ .top-actions .btn{font-size:10px}
+ .dash-grid{gap:7px}
+ .dash-card:not(.wide):not(.full){padding:10px}
+ .hero h2{font-size:26px}
+ .nav button{padding:7px 9px;font-size:11px}
+ .bingo-cell{min-height:58px;font-size:9px}
+}
+
 </style></head>
 <body><div class="app">
 <header><div class="brand"><div class="seal">✧</div><div><h1>Моя маленькая вселенная</h1><div class="subtitle">journal · dreams · memories</div></div></div><div class="top-actions"><button class="btn" id="themeBtn">✧ Сменить атмосферу</button><button class="btn" id="exportBtn">↓ Резервная копия</button><button class="btn" id="importBtn">↑ Восстановить</button><input id="importFile" type="file" accept="application/json" hidden></div></header>
