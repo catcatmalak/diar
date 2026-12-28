@@ -112,6 +112,40 @@ body{overflow-x:hidden;-webkit-tap-highlight-color:transparent}
  .bingo-cell{min-height:58px;font-size:9px}
 }
 
+
+ 
+ /* Bingo mobile layout fix */
+ @media(max-width:700px){
+  #bingo .panel{min-width:0;overflow:hidden}
+  #bingoBoards,.bingo-wrap,.bingo-card{width:100%;min-width:0;max-width:100%}
+  .bingo-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  .bingo-card{padding:10px;overflow:hidden}
+  .bingo-card>.view-head{display:flex;flex-direction:column;align-items:stretch;min-width:0;gap:10px}
+  .bingo-card>.view-head>div:first-child{min-width:0;width:100%}
+  .bingo-actions{display:flex;justify-content:flex-start;flex-wrap:wrap;max-width:100%;min-width:0}
+  .bingo-grid{display:grid;width:100%;min-width:0;gap:6px;margin-top:12px;grid-auto-rows:auto;align-items:stretch}
+  .bingo-cell-wrap{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:4px;min-width:0;width:100%}
+  .bingo-cell{display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;min-width:0;min-height:0;height:auto;aspect-ratio:1/1;padding:3px;gap:3px;border-radius:8px;font-size:clamp(8px,2.5vw,10px);line-height:1.2;overflow:hidden;overflow-wrap:anywhere;word-break:break-word}
+  .bingo-cell span{display:block;max-width:100%;min-width:0;overflow-wrap:anywhere;word-break:break-word}
+  .bingo-cell img{display:block;width:100%;height:auto;max-height:34%;object-fit:cover;flex:0 1 auto}
+  .bingo-cell .bingo-emoji{font-size:clamp(13px,4vw,18px);line-height:1}
+  .bingo-check{right:3px;top:2px;font-size:13px}
+  .bingo-edit{width:100%;min-width:0;min-height:30px;padding:4px 2px;font-size:9px;white-space:normal;line-height:1.1}
+ }
+ @media(max-width:380px){
+  .bingo-grid{gap:4px}
+  .bingo-cell{padding:2px;font-size:8px;border-radius:6px}
+  .bingo-edit{font-size:8px;min-height:28px}
+ }
+ @media(max-width:900px) and (orientation:landscape){
+  #bingo .panel{overflow:hidden}
+  .bingo-wrap{grid-template-columns:minmax(0,1fr)}
+  .bingo-card{min-width:0;overflow:hidden}
+  .bingo-card>.view-head{flex-direction:row;align-items:flex-start;flex-wrap:wrap}
+  .bingo-grid{width:100%;gap:6px}
+  .bingo-cell{min-height:0;aspect-ratio:1/1}
+ }
+ 
 </style></head>
 <body><div class="app">
 <header><div class="brand"><div class="seal">✧</div><div><h1>Моя маленькая вселенная</h1><div class="subtitle">journal · dreams · memories</div></div></div><div class="top-actions"><button class="btn" id="themeBtn">✧ Сменить атмосферу</button><button class="btn" id="exportBtn">↓ Резервная копия</button><button class="btn" id="importBtn">↑ Восстановить</button><input id="importFile" type="file" accept="application/json" hidden></div></header>
